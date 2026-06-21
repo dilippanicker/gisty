@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gisty — Privacy Policy</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    line-height: 1.65;
+    color: #222;
+    background: #fff;
+  }
+  h1 { font-size: 1.7rem; margin-bottom: 4px; }
+  .updated { color: #777; font-size: 0.85rem; margin-bottom: 36px; }
+  h2 { font-size: 1.15rem; margin-top: 36px; margin-bottom: 10px; }
+  p, li { font-size: 0.95rem; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  code {
+    background: #f2f2f2;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.88em;
+  }
+  .summary-box {
+    background: #f7f7f5;
+    border: 1px solid #e4e4e0;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 24px 0;
+  }
+  .summary-box p { margin: 0; }
+  a { color: #9c7f2e; }
+  footer { margin-top: 56px; font-size: 0.82rem; color: #888; }
+</style>
+</head>
+<body>
+
+<h1>Gisty — Privacy Policy</h1>
+<div class="updated">Last updated: June 2026</div>
+
+<div class="summary-box">
+<p><strong>Short version:</strong> Gisty does not collect, store, or transmit any of your data to us. Your API keys and all extension settings stay on your own device. The only network calls Gisty makes are directly from your browser to the AI provider you've configured (Anthropic, OpenAI, Google, or xAI), using your own API key, to summarise the page you're viewing or to fetch that provider's current model list.</p>
+</div>
+
+<h2>What Gisty does</h2>
+<p>Gisty is a Chrome extension that reads the text content of the web page you're currently viewing, sends it to an AI model of your choosing, and displays a summary alongside an optional chat interface for follow-up questions.</p>
+
+<h2>What data is accessed</h2>
+<ul>
+  <li><strong>Page content:</strong> When you click the Gisty icon, the extension reads the visible text of the currently active tab using Chrome's <code>scripting</code> API. This happens only when you actively trigger it — never automatically or in the background.</li>
+  <li><strong>API keys:</strong> Any API key you enter (Anthropic, OpenAI, Google Gemini, or xAI Grok) is stored using Chrome's local <code>storage</code> API, on your device only.</li>
+  <li><strong>Chat messages:</strong> Questions you type in the chat panel are sent, along with the page content, to whichever AI provider you've selected — never to us.</li>
+  <li><strong>Model lists:</strong> When you save an API key, Gisty queries that provider's model-list endpoint (using your key) to populate the model selection dropdown with currently available models.</li>
+</ul>
+
+<h2>What we do NOT do</h2>
+<ul>
+  <li>We do not operate any backend server. There is no Gisty server receiving your data.</li>
+  <li>We do not collect analytics, telemetry, or usage statistics.</li>
+  <li>We do not sell, share, or transmit your data to any third party other than the AI provider you explicitly configure.</li>
+  <li>We do not have access to your API keys, page content, or chat history at any point.</li>
+</ul>
+
+<h2>Where your data goes</h2>
+<p>When you summarise a page, ask a question, or load the model list, requests are sent directly from your browser to the API endpoint of the provider you've selected:</p>
+<ul>
+  <li>Anthropic — <code>api.anthropic.com</code></li>
+  <li>OpenAI — <code>api.openai.com</code></li>
+  <li>Google — <code>generativelanguage.googleapis.com</code></li>
+  <li>xAI — <code>api.x.ai</code></li>
+</ul>
+<p>This request uses the API key you provided, billed to your own account with that provider. Each provider's own privacy policy and terms of service govern how they handle that request. Gisty has no visibility into, or control over, what happens to your data once it reaches the provider you've chosen.</p>
+
+<h2>Local storage</h2>
+<p>Gisty stores the following locally in your browser, using Chrome's standard extension storage (never synced to any Gisty-operated server, since none exists):</p>
+<ul>
+  <li>Your API key(s) for whichever provider(s) you've configured</li>
+  <li>Your selected active provider and model</li>
+  <li>A cached copy of each provider's available model list (refreshed on request)</li>
+  <li>Your light/dark theme preference</li>
+</ul>
+<p>This data stays on your device and is removed if you uninstall the extension or clear your browser's extension storage.</p>
+
+<h2>Permissions explained</h2>
+<ul>
+  <li><strong>activeTab / scripting:</strong> Required to read the text of the page you ask Gisty to summarise.</li>
+  <li><strong>storage:</strong> Required to remember your API keys, model selections, and preferences locally so you don't re-enter them every time.</li>
+  <li><strong>windows / tabs:</strong> Required to open the resizable summary panel and detect which tab you want summarised.</li>
+  <li><strong>Host permissions (api.anthropic.com, api.openai.com, generativelanguage.googleapis.com, api.x.ai):</strong> Required so your browser can send requests directly to the AI provider you've configured, both for summarisation/chat and for fetching that provider's current model list.</li>
+</ul>
+
+<h2>Open source</h2>
+<p>Gisty's full source code is publicly available for inspection at <a href="https://github.com/dilippanicker/gisty" target="_blank">github.com/your-username/gisty</a>. You're welcome to verify everything in this policy by reading the code directly.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the update will be reflected on this page with a revised "Last updated" date.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy can be raised via a GitHub issue on the repository linked above.</p>
+
+<footer>Gisty is a free, open-source, ad-free browser extension. No accounts, no tracking, no data collection.</footer>
+
+</body>
+</html>

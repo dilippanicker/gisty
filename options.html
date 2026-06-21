@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gisty — Settings</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0e;
+      --bg2: #141414;
+      --bg3: #1c1c1c;
+      --border: #272727;
+      --gold: #c8b97a;
+      --gold-dim: #7a6e3e;
+      --text: #e2d9c8;
+      --text-soft: #a8a090;
+      --muted: #666058;
+      --muted2: #444038;
+      --red: #c05a5a;
+      --green: #5a9a6a;
+    }
+
+    html[data-theme="light"] {
+      --bg: #faf8f3;
+      --bg2: #f2efe6;
+      --bg3: #e9e4d6;
+      --border: #ddd6c4;
+      --gold: #9c7f2e;
+      --gold-dim: #c2ad75;
+      --text: #2a2620;
+      --text-soft: #5a5448;
+      --muted: #8c8474;
+      --muted2: #a39a86;
+      --red: #b14545;
+      --green: #3f7a4f;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 24px 80px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container { max-width: 580px; margin: 0 auto; }
+
+    .top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .wordmark {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--text);
+    }
+    .wordmark span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-style: normal;
+      font-size: 0.58rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border: 1px solid var(--gold-dim);
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 30px; height: 30px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .theme-toggle:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+    .subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .info-banner {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 28px;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    .welcome-banner {
+      display: none;
+      background: rgba(200,185,122,0.07);
+      border: 1px solid var(--gold-dim);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .welcome-banner.visible { display: block; }
+
+    .welcome-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .welcome-text {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+    .welcome-text strong { color: var(--gold); font-weight: 600; }
+
+    /* Active provider indicator */
+    .active-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(200,185,122,0.07);
+      border: 1px solid var(--gold-dim);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      font-size: 0.78rem;
+    }
+    .active-banner-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .active-banner-value {
+      color: var(--gold);
+      font-weight: 500;
+      margin-left: 8px;
+    }
+
+    /* Vendor sections */
+    .vendor-section {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .vendor-section.is-active { border-color: var(--gold); }
+
+    .vendor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .vendor-name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vendor-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .vendor-dot.has-key { background: var(--green); }
+
+    .vendor-link {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.56rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+    }
+    .vendor-link:hover { color: var(--gold); }
+
+    .key-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input[type="password"], input[type="text"], select {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background-color 0.2s ease;
+    }
+    input:focus, select:focus { border-color: var(--gold); }
+    select { cursor: pointer; }
+    select:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .save-btn, .use-btn, .refresh-btn {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .save-btn:hover, .use-btn:hover, .refresh-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .save-btn.saved { border-color: var(--green); color: var(--green); }
+    .use-btn.is-active { border-color: var(--gold); color: var(--gold); background: rgba(200,185,122,0.08); }
+    .refresh-btn { padding: 8px 10px; }
+    .refresh-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .key-status {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      min-height: 16px;
+    }
+    .key-status.ok  { color: var(--green); }
+    .key-status.err { color: var(--red); }
+
+    .model-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .model-row-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      white-space: nowrap;
+      width: 56px;
+      flex-shrink: 0;
+    }
+
+    .manual-toggle {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 2px;
+      display: inline-block;
+    }
+    .manual-toggle:hover { color: var(--gold); }
+
+    .manual-row { display: none; gap: 8px; margin-top: 8px; }
+    .manual-row.visible { display: flex; }
+
+    .footer-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+
+    .free-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.52rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      border: 1px solid var(--green);
+      opacity: 0.85;
+      border-radius: 2px;
+      padding: 1px 5px;
+    }
+
+    .spin {
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-row">
+    <div class="wordmark">Gisty <span>Settings</span></div>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle light/dark theme">🌙</button>
+  </div>
+  <div class="subtitle">api keys · model selection</div>
+
+  <div class="welcome-banner" id="welcome-banner">
+    <div class="welcome-title">Welcome to Gisty 👋</div>
+    <div class="welcome-text">
+      To get started, pick one AI provider below, paste in an API key, then click <strong>Use this provider</strong>.
+      Google Gemini and xAI Grok both offer a free tier if you don't already have a key.
+      Your key stays on this device — Gisty has no server and never sees it.
+    </div>
+  </div>
+
+  <div class="info-banner">
+    Save an API key for any provider below, then click <strong>Use this provider</strong>. Gisty fetches the live model list from that provider using your own key — no hardcoded model names to go stale. If a brand-new model isn't listed yet, use <strong>manual entry</strong> to type its exact API string.
+  </div>
+
+  <div class="active-banner">
+    <span><span class="active-banner-label">Active:</span><span class="active-banner-value" id="active-summary">None selected</span></span>
+  </div>
+
+  <!-- Anthropic -->
+  <div class="vendor-section" id="vs-anthropic" data-vendor="anthropic">
+    <div class="vendor-header">
+      <div class="vendor-name">
+        <div class="vendor-dot" id="dot-anthropic"></div>
+        Anthropic
+      </div>
+      <a class="vendor-link" href="https://console.anthropic.com/keys" target="_blank">Get key ↗</a>
+    </div>
+    <div class="key-row">
+      <input type="password" id="key-anthropic" placeholder="sk-ant-…">
+      <button class="save-btn" data-vendor="anthropic">Save</button>
+    </div>
+    <div class="key-status" id="status-anthropic"></div>
+
+    <div class="model-row">
+      <span class="model-row-label">Model</span>
+      <select id="model-select-anthropic" disabled><option>Save a key to load models</option></select>
+      <button class="refresh-btn" data-vendor="anthropic" title="Refresh model list" disabled>↺</button>
+    </div>
+    <span class="manual-toggle" data-vendor="anthropic">enter model id manually</span>
+    <div class="manual-row" id="manual-row-anthropic">
+      <input type="text" id="manual-anthropic" placeholder="e.g. claude-sonnet-4-6">
+    </div>
+    <div class="footer-row">
+      <button class="use-btn" data-vendor="anthropic">Use this provider</button>
+    </div>
+  </div>
+
+  <!-- OpenAI -->
+  <div class="vendor-section" id="vs-openai" data-vendor="openai">
+    <div class="vendor-header">
+      <div class="vendor-name">
+        <div class="vendor-dot" id="dot-openai"></div>
+        OpenAI
+      </div>
+      <a class="vendor-link" href="https://platform.openai.com/api-keys" target="_blank">Get key ↗</a>
+    </div>
+    <div class="key-row">
+      <input type="password" id="key-openai" placeholder="sk-…">
+      <button class="save-btn" data-vendor="openai">Save</button>
+    </div>
+    <div class="key-status" id="status-openai"></div>
+
+    <div class="model-row">
+      <span class="model-row-label">Model</span>
+      <select id="model-select-openai" disabled><option>Save a key to load models</option></select>
+      <button class="refresh-btn" data-vendor="openai" title="Refresh model list" disabled>↺</button>
+    </div>
+    <span class="manual-toggle" data-vendor="openai">enter model id manually</span>
+    <div class="manual-row" id="manual-row-openai">
+      <input type="text" id="manual-openai" placeholder="e.g. gpt-5.4-mini">
+    </div>
+    <div class="footer-row">
+      <button class="use-btn" data-vendor="openai">Use this provider</button>
+    </div>
+  </div>
+
+  <!-- Google Gemini -->
+  <div class="vendor-section" id="vs-gemini" data-vendor="gemini">
+    <div class="vendor-header">
+      <div class="vendor-name">
+        <div class="vendor-dot" id="dot-gemini"></div>
+        Google Gemini
+      </div>
+      <a class="vendor-link" href="https://aistudio.google.com/app/apikey" target="_blank">Get key ↗</a>
+    </div>
+    <div class="key-row">
+      <input type="password" id="key-gemini" placeholder="AIza…">
+      <button class="save-btn" data-vendor="gemini">Save</button>
+    </div>
+    <div class="key-status" id="status-gemini"></div>
+
+    <div class="model-row">
+      <span class="model-row-label">Model</span>
+      <select id="model-select-gemini" disabled><option>Save a key to load models</option></select>
+      <button class="refresh-btn" data-vendor="gemini" title="Refresh model list" disabled>↺</button>
+    </div>
+    <span class="manual-toggle" data-vendor="gemini">enter model id manually</span>
+    <div class="manual-row" id="manual-row-gemini">
+      <input type="text" id="manual-gemini" placeholder="e.g. gemini-3.5-flash">
+    </div>
+    <div class="footer-row">
+      <button class="use-btn" data-vendor="gemini">Use this provider</button>
+    </div>
+  </div>
+
+  <!-- xAI Grok -->
+  <div class="vendor-section" id="vs-grok" data-vendor="grok">
+    <div class="vendor-header">
+      <div class="vendor-name">
+        <div class="vendor-dot" id="dot-grok"></div>
+        xAI Grok
+        <span class="free-badge">Free tier</span>
+      </div>
+      <a class="vendor-link" href="https://console.x.ai" target="_blank">Get key ↗</a>
+    </div>
+    <div class="key-row">
+      <input type="password" id="key-grok" placeholder="xai-…">
+      <button class="save-btn" data-vendor="grok">Save</button>
+    </div>
+    <div class="key-status" id="status-grok"></div>
+
+    <div class="model-row">
+      <span class="model-row-label">Model</span>
+      <select id="model-select-grok" disabled><option>Save a key to load models</option></select>
+      <button class="refresh-btn" data-vendor="grok" title="Refresh model list" disabled>↺</button>
+    </div>
+    <span class="manual-toggle" data-vendor="grok">enter model id manually</span>
+    <div class="manual-row" id="manual-row-grok">
+      <input type="text" id="manual-grok" placeholder="e.g. grok-4.3:low (reasoning_effort after colon)">
+    </div>
+    <div class="footer-row">
+      <button class="use-btn" data-vendor="grok">Use this provider</button>
+    </div>
+  </div>
+
+</div>
+<script src="llm.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

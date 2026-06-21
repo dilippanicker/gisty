@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
+
+# Packaging artifacts
+*.zip
+*.crx
+*.pem
+
+# Local notes (never commit anything resembling an API key)
+*.env
+secrets*
