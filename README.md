@@ -69,7 +69,7 @@ No backend. No accounts. No telemetry.
 
 ## Privacy
 
-Full privacy policy: *(GitHub Pages link here once live)*
+Full privacy policy: *https://dilippanicker.github.io/gisty/privacy-policy.html*
 
 Short version: Gisty has no server. Page content and chat messages go straight from your browser to your chosen AI provider's API. Nothing is collected, logged, or sent anywhere else.
 
