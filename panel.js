@@ -44,6 +44,80 @@ const MODES = {
   eli5:     'Explain this page as if to a curious 12-year-old. 2-3 sentences then 3-4 fun bullets.'
 };
 
+/* ── Chat panel open/close ── */
+let chatOpen = false;
+const DEFAULT_SPLIT = 55; // summary % when chat is open
+
+async function openChat() {
+  if (chatOpen) return;
+  chatOpen = true;
+  const body = document.getElementById('body');
+  body.classList.add('chat-open');
+
+  // Restore persisted split ratio
+  const { splitRatio } = await chrome.storage.local.get('splitRatio');
+  applySplit(splitRatio || DEFAULT_SPLIT);
+}
+
+function closeChat() {
+  chatOpen = false;
+  const body = document.getElementById('body');
+  body.classList.remove('chat-open');
+  document.getElementById('summary-col').style.width = '';
+  document.getElementById('chat-col').style.width = '';
+}
+
+function applySplit(summaryPct) {
+  const summaryCol = document.getElementById('summary-col');
+  const chatCol    = document.getElementById('chat-col');
+  summaryCol.style.width = `${summaryPct}%`;
+  chatCol.style.width    = `${100 - summaryPct}%`;
+}
+
+/* ── Drag-to-resize ── */
+(function initResizeDivider() {
+  const divider   = document.getElementById('resize-divider');
+  const body      = document.getElementById('body');
+  let dragging    = false;
+  let startX      = 0;
+  let startSumPct = DEFAULT_SPLIT;
+
+  divider.addEventListener('mousedown', e => {
+    dragging    = true;
+    startX      = e.clientX;
+    startSumPct = (document.getElementById('summary-col').offsetWidth / body.offsetWidth) * 100;
+    divider.classList.add('dragging');
+    body.classList.add('dragging');
+    document.body.style.userSelect = 'none';
+    document.body.style.cursor = 'col-resize';
+  });
+
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const dx      = e.clientX - startX;
+    const totalW  = body.offsetWidth;
+    const newPct  = Math.min(80, Math.max(20, startSumPct + (dx / totalW) * 100));
+    applySplit(newPct);
+  });
+
+  document.addEventListener('mouseup', async () => {
+    if (!dragging) return;
+    dragging = false;
+    divider.classList.remove('dragging');
+    body.classList.remove('dragging');
+    document.body.style.userSelect = '';
+    document.body.style.cursor = '';
+    // Persist the ratio
+    const totalW  = body.offsetWidth;
+    const sumW    = document.getElementById('summary-col').offsetWidth;
+    const pct     = (sumW / totalW) * 100;
+    await chrome.storage.local.set({ splitRatio: pct });
+  });
+})();
+
+/* ── Close chat button ── */
+document.getElementById('close-chat-btn').addEventListener('click', closeChat);
+
 // No hardcoded model labels — they're looked up from the live-fetched
 // model cache (populated by the Settings page) so labels never go stale.
 
@@ -307,6 +381,9 @@ async function sendChat() {
   appendMsg('user', question);
   input.value = '';
   input.style.height = 'auto';
+
+  // Open chat panel on first message
+  await openChat();
 
   const thinkingEl = appendThinking();
   chatHistory.push({ role: 'user', content: question });

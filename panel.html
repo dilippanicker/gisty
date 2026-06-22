@@ -195,17 +195,50 @@
       flex: 1;
       min-height: 0;
       overflow: hidden;
+      position: relative;
     }
 
-    /* ── Summary column ── */
+    /* ── Summary column — full width by default ── */
     .summary-col {
-      width: 42%;
-      min-width: 280px;
-      border-right: 1px solid var(--border);
+      width: 100%;
+      min-width: 200px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      transition: width 0.2s ease;
     }
+
+    /* When chat is open, summary has a right border */
+    .body.chat-open .summary-col {
+      border-right: 1px solid var(--border);
+    }
+
+    /* ── Resize divider ── */
+    .resize-divider {
+      display: none;
+      width: 5px;
+      cursor: col-resize;
+      background: transparent;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 5;
+      transition: background 0.15s;
+    }
+    .resize-divider:hover, .resize-divider.dragging {
+      background: var(--gold-dim);
+    }
+    .resize-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 3px;
+      height: 32px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+    .body.chat-open .resize-divider { display: block; }
 
     .col-header {
       display: flex;
@@ -313,20 +346,40 @@
     }
 
     /* ── Chat column ── */
+    /* ── Chat column — hidden until first message ── */
     .chat-col {
-      flex: 1;
-      display: flex;
+      display: none;
       flex-direction: column;
       overflow: hidden;
+      min-width: 200px;
+    }
+    .body.chat-open .chat-col {
+      display: flex;
+      flex-shrink: 0;
+    }
+
+    /* Disable transitions while dragging to prevent lag */
+    .body.dragging .summary-col,
+    .body.dragging .chat-col {
+      transition: none !important;
+    }
+
+    .chat-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px 7px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .chat-messages {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 20px;
+      padding: 10px 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
       scrollbar-width: thin;
       scrollbar-color: var(--border) transparent;
     }
@@ -353,7 +406,7 @@
       margin-bottom: 6px;
     }
 
-    .msg { display: flex; flex-direction: column; gap: 4px; max-width: 78%; }
+    .msg { display: flex; flex-direction: column; gap: 4px; max-width: 92%; }
     .msg.user { align-self: flex-end; align-items: flex-end; }
     .msg.ai   { align-self: flex-start; align-items: flex-start; }
 
@@ -386,8 +439,8 @@
     }
 
     .msg-bubble {
-      padding: 10px 14px;
-      border-radius: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
       font-size: 0.84rem;
       line-height: 1.6;
     }
@@ -419,12 +472,12 @@
     .dot:nth-child(3) { animation-delay: 0.4s; }
     @keyframes bounce { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-6px)} }
 
-    /* ── Chat input ── */
+    /* ── Chat input bar — always visible at bottom of shell ── */
     .chat-input-row {
       display: flex;
       align-items: flex-end;
       gap: 8px;
-      padding: 10px 20px 12px;
+      padding: 8px 16px 10px;
       border-top: 1px solid var(--border);
       background: var(--bg2);
       flex-shrink: 0;
@@ -606,11 +659,11 @@
       <button class="mode-btn" data-mode="eli5">ELI5</button>
     </div>
 
-    <!-- Body -->
-    <div class="body">
+    <!-- Body: summary + optional chat side by side -->
+    <div class="body" id="body">
 
-      <!-- Summary column -->
-      <div class="summary-col">
+      <!-- Summary column — 100% wide until chat opens -->
+      <div class="summary-col" id="summary-col">
         <div class="col-header">
           <span class="col-label">✦ Summary</span>
           <div class="col-header-actions">
@@ -622,24 +675,26 @@
         <div class="token-info" id="token-info"></div>
       </div>
 
-      <!-- Chat column -->
-      <div class="chat-col">
-        <div class="col-header">
+      <!-- Drag-to-resize divider — only visible when chat is open -->
+      <div class="resize-divider" id="resize-divider"></div>
+
+      <!-- Chat column — hidden until first message sent -->
+      <div class="chat-col" id="chat-col">
+        <div class="chat-col-header">
           <span class="col-label">Chat</span>
+          <button class="mini-btn" id="close-chat-btn" title="Close chat">✕ Close</button>
         </div>
-        <div class="chat-messages" id="chat-messages">
-          <div class="chat-hint">
-            <strong>Ask anything</strong>
-            Questions about this article, related context,<br>background info — Claude knows the page and more.
-          </div>
-        </div>
-        <div class="chat-input-row">
-          <textarea class="chat-input" id="chat-input" placeholder="Ask a question… (Enter to send, Shift+Enter for newline)" rows="1"></textarea>
-          <button class="send-btn" id="send-btn">↑</button>
-        </div>
+        <div class="chat-messages" id="chat-messages"></div>
       </div>
 
     </div>
+
+    <!-- Chat input — always visible, full width, pinned to bottom -->
+    <div class="chat-input-row">
+      <textarea class="chat-input" id="chat-input" placeholder="Ask anything about this page… (Enter to send, Shift+Enter for newline)" rows="1"></textarea>
+      <button class="send-btn" id="send-btn">↑</button>
+    </div>
+
   </div>
 
   <script src="llm.js"></script>
