@@ -30,7 +30,7 @@ Gisty skips straight to the summary the moment you click — in a real, resizabl
 ## Installation
 
 ### From the Chrome Web Store
-*(link here once published)*
+https://chromewebstore.google.com/detail/gisty/nhadeljcgfbolpdebehpjocdebehpjocdepkcbolg
 
 ### From source (for development)
 
