@@ -4,6 +4,7 @@
 
 No second click. No tiny locked popup. No ads, ever. Free and open source.
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/nhadeljcgfbolpdebehpjocdepkcbolg?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/gisty/nhadeljcgfbolpdebehpjocdepkcbolg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 ---
@@ -18,11 +19,13 @@ Gisty skips straight to the summary the moment you click — in a real, resizabl
 
 - **Single click → instant summary** — no intermediate screen, no second click
 - **Resizable, movable panel** — opens as a real window sized to your screen, not a locked popup
+- **Full-width summary by default** — chat panel only appears when you actually use it, maximising reading space
+- **Draggable split** — when chat is open, drag the divider to set your preferred summary/chat ratio; persists across sessions
 - **Four summary modes** — Brief, Bullets, Detailed, ELI5
 - **Built-in chat** — ask follow-ups about the page; Gisty has the full page text as context and can also reason beyond it, clearly noting when it's drawing on general knowledge
 - **Text-to-speech** — listen to the summary or any chat reply, using your browser's built-in voice
 - **Choice of AI provider** — Claude (Anthropic), GPT (OpenAI), Gemini (Google), or Grok (xAI). Use whichever you already have a key for
-- **Live model discovery** — Gisty fetches the current model list directly from each provider's API using your own key, so it's never stuck on a deprecated model string. A manual-entry fallback lets you type any model ID directly if a brand-new release isn't in the list yet
+- **Live model discovery** — Gisty fetches the current model list directly from each provider's API using your own key, so it's never stuck on an outdated model string. A manual-entry fallback lets you type any model ID directly if a brand-new release isn't in the list yet
 - **Light & dark themes** — follows your system preference by default, toggle anytime
 - **Smart tab tracking** — switch tabs while the panel is open and it offers to re-summarise the new page automatically
 - **First-run onboarding** — Settings opens automatically on install so there's no guessing where to add a key
@@ -30,7 +33,7 @@ Gisty skips straight to the summary the moment you click — in a real, resizabl
 ## Installation
 
 ### From the Chrome Web Store
-https://chromewebstore.google.com/detail/gisty/nhadeljcgfbolpdebehpjocdebehpjocdepkcbolg
+**[Install Gisty](https://chromewebstore.google.com/detail/gisty/nhadeljcgfbolpdebehpjocdepkcbolg)**
 
 ### From source (for development)
 
@@ -63,13 +66,13 @@ After saving a key, Gisty calls that provider's model-list endpoint (using your 
 1. Click the Gisty toolbar icon
 2. A resizable panel opens and reads the visible text of your current tab
 3. That text is sent directly from your browser to the AI provider you've configured, using your own API key
-4. The summary renders in the left column; ask follow-ups in the chat on the right
+4. The summary fills the full panel width; type a question at the bottom to open the chat panel alongside it
 
 No backend. No accounts. No telemetry.
 
 ## Privacy
 
-Full privacy policy: *https://dilippanicker.github.io/gisty/privacy-policy.html*
+Full privacy policy: https://dilippanicker.github.io/gisty/privacy-policy.html
 
 Short version: Gisty has no server. Page content and chat messages go straight from your browser to your chosen AI provider's API. Nothing is collected, logged, or sent anywhere else.
 
@@ -77,13 +80,13 @@ Short version: Gisty has no server. Page content and chat messages go straight f
 
 ```
 gisty/
-├── manifest.json     # Extension manifest (MV3)
-├── background.js      # Service worker — opens Settings on first install
-├── popup.html/js        # Tiny launcher — opens the resizable panel window
-├── panel.html/js          # Main UI: summary + chat
-├── options.html/js          # Settings: API keys, live model discovery, theme
-├── llm.js                     # Unified adapter for Anthropic/OpenAI/Gemini/Grok
-└── icons/                       # Extension icons
+├── manifest.json      # Extension manifest (MV3)
+├── background.js       # Service worker — opens Settings on first install
+├── popup.html/js         # Tiny launcher — opens the resizable panel window
+├── panel.html/js           # Main UI: full-width summary + on-demand chat
+├── options.html/js           # Settings: API keys, live model discovery, theme
+├── llm.js                      # Unified adapter for Anthropic/OpenAI/Gemini/Grok
+└── icons/                        # Extension icons
 ```
 
 ## Contributing
@@ -95,6 +98,10 @@ A few things that would be especially useful:
 - Better content extraction for sites with unusual DOM structures
 - Translations / localisation
 
-## License
+## Built with
 
-MIT — see [LICENSE](LICENSE).
+Designed and built by [Dilip](https://github.com/dilippanicker) with [Claude](https://claude.ai) (Anthropic) as the primary development assistant — architecture, code generation, debugging, store submission, and documentation were all pair-programmed through Claude chat sessions.
+
+---
+
+Built by [Dilip](https://github.com/dilippanicker) · Pair-programmed with [Claude](https://claude.ai) · © 2026 Onglipo Labs · [MIT License](LICENSE)
